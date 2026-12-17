@@ -3,14 +3,20 @@
 
 #include "simulation.h"
 
-/* Codes renvoyés par lire_touche() pour les flèches */
-#define FLECHE_HAUT    1
-#define FLECHE_BAS     2
-#define FLECHE_GAUCHE  3
-#define FLECHE_DROITE  4
+/* =====================================================================
+   Module AFFICHAGE (IHM) : tout ce qui touche a l'ecran et au clavier.
+   Deux implementations de la meme interface :
+     - affichage.c         : mode console (obligatoire, Windows + conio.h)
+     - affichage_raylib.c  : mode graphique 2D (raylib, optionnel)
+   On compile l'une OU l'autre avec simulation.c et main.c.
+   ===================================================================== */
 
-void afficher_reserve(const Simulation *s);
-void afficher_infos(const Simulation *s);
-char lire_touche(void);   /* non bloquant : renvoie 0 si aucune touche */
+#define DUREE_TOUR_MS  100   /* duree d'un tour de simulation */
+
+void     ihm_initialiser(void);
+void     ihm_afficher(const Simulation *s);   /* dessine puis attend un tour */
+Commande ihm_lire_commande(void);             /* non bloquant                */
+void     ihm_afficher_fin(const Simulation *s);
+void     ihm_fermer(void);
 
 #endif
